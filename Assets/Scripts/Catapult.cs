@@ -6,36 +6,36 @@ public class Catapult : MonoBehaviour
     [SerializeField] private UserInput _userInput;
     [SerializeField] private ProjectileSpawner _projectileSpawner;
     [SerializeField] private float _spawnDelay;
-    [SerializeField] private Transform _target;
-    [SerializeField] private Vector3 _targetLocalOffset;
+    [SerializeField] private Transform _spring;
+    [SerializeField] private Vector3 _springLocalOffset;
 
     private Vector3 _startLocalPoint;
 
     private void Start()
     {
-        _startLocalPoint = _target.localPosition;
+        _startLocalPoint = _spring.localPosition;
     }
 
     private void OnEnable()
     {
-        _userInput.LeftMouseClicked += OnLeftMouseClicked;
-        _userInput.RightMouseClicked += OnRightMouseClicked;
+        _userInput.LeftMouseClicked += Shoot;
+        _userInput.RightMouseClicked += Load;
     }
 
     private void OnDisable()
     {
-        _userInput.LeftMouseClicked -= OnLeftMouseClicked;
-        _userInput.RightMouseClicked -= OnRightMouseClicked;
+        _userInput.LeftMouseClicked -= Shoot;
+        _userInput.RightMouseClicked -= Load;
     }
 
-    private void OnLeftMouseClicked()
+    private void Shoot()
     {
-        _target.localPosition = _targetLocalOffset;
+        _spring.localPosition = _springLocalOffset;
     }
 
-    private void OnRightMouseClicked()
+    private void Load()
     {
-        _target.localPosition = _startLocalPoint;
+        _spring.localPosition = _startLocalPoint;
         StartCoroutine(RunSpawning());
     }
 

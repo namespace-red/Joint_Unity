@@ -1549,8 +1549,8 @@ MonoBehaviour:
   _userInput: {fileID: 603545330}
   _projectileSpawner: {fileID: 1003858810}
   _spawnDelay: 0.2
-  _target: {fileID: 2008429023}
-  _targetLocalOffset: {x: 0, y: 3.57, z: -1.04}
+  _spring: {fileID: 2008429023}
+  _springLocalOffset: {x: 0, y: 4, z: -1}
 --- !u!114 &1003858810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2094,7 +2094,7 @@ GameObject:
   - component: {fileID: 2008429025}
   - component: {fileID: 2008429024}
   m_Layer: 0
-  m_Name: Target Point
+  m_Name: Spring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
